@@ -18,7 +18,27 @@ To write and execute an 8085 program to sort a set of numbers in ascending order
 <br>Decrement B and repeat.
 4.	End.
 ## Program:
+~~~
+; Input : 2 numbers at 8050H and 8051H
+; Output: Sorted in same locations
+
+LXI H,8050H   ; HL -> first number
+MOV A,M       ; A = first
+INX H         ; HL -> second
+CMP M         ; Compare A with second
+JC END        ; If first < second → already sorted
+
+; Swap
+MOV D,M       ; D = second
+MOV M,A       ; Put first into [8051H]
+DCX H         ; Back to first
+MOV M,D       ; Put second into [8050H]
+
+END: HLT
+~~~
 ## Output: 
+<img width="1906" height="923" alt="image" src="https://github.com/user-attachments/assets/a56eb6c0-df16-471a-9a5f-bd70e19e959f" />
+
 ## Result:
 The 8085 assembly language program was successfully executed to sort a set of numbers in ascending order.
 
@@ -40,6 +60,26 @@ To write and execute an 8085 program to sort a set of numbers in descending orde
 <br>If current < next, swap them.
 4. Repeat until sorted.
 ## Program:
+~~~
+; Input : 2 numbers at 8050H and 8051H
+; Output: Sorted (descending) in same locations
+
+LXI H,8050H   ; HL -> first number
+MOV A,M       ; A = first
+INX H         ; HL -> second
+CMP M         ; Compare A with second
+JNC END       ; If A >= second → already descending
+
+; Swap
+MOV D,M       ; D = second
+MOV M,A       ; Put first into [8051H]
+DCX H         ; Back to first
+MOV M,D       ; Put second into [8050H]
+
+END: HLT
+~~~
 ## Output: 
+<img width="1920" height="929" alt="image" src="https://github.com/user-attachments/assets/f2f75f53-0ab0-4e46-8f9d-79b608573547" />
+
 ## Result:
 The 8085 assembly language program was successfully executed to sort a set of numbers in descending order.
